@@ -1,6 +1,6 @@
 # Moo-Cow Mod
 
-A standalone Fabric client/server mod for Minecraft `26.2`.
+A standalone Fabric client/server mod for Minecraft 26.1 to 26.4 (Fabric). One jar works on 26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4.
 
 Planned PyreHaven creature set:
 
