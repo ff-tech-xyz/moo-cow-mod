@@ -2,7 +2,6 @@ package xyz.fftech.moocow.item;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -14,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import xyz.fftech.moocow.MooCowMod;
+import xyz.fftech.moocow.compat.CompatSounds;
 import xyz.fftech.moocow.entity.ZomBeeEntity;
 
 public class RandeerCheeseBucketItem extends Item {
@@ -53,7 +53,7 @@ public class RandeerCheeseBucketItem extends Item {
             player.setItemInHand(hand, new ItemStack(Items.BUCKET));
         }
 
-        level.playSound(null, zomBee.getX(), zomBee.getY(), zomBee.getZ(), SoundEvents.SLIME_BLOCK_BREAK, SoundSource.HOSTILE, 1.0F, 0.65F);
+        level.playSound(null, zomBee.getX(), zomBee.getY(), zomBee.getZ(), CompatSounds.slimeBlockBreak(), SoundSource.HOSTILE, 1.0F, 0.65F);
         level.sendParticles(ParticleTypes.ITEM_SLIME, zomBee.getX(), zomBee.getY() + 0.4D, zomBee.getZ(), 18, 0.35D, 0.25D, 0.35D, 0.08D);
         level.sendParticles(ParticleTypes.ASH, zomBee.getX(), zomBee.getY() + 0.4D, zomBee.getZ(), 10, 0.35D, 0.25D, 0.35D, 0.02D);
         return InteractionResult.SUCCESS_SERVER;
