@@ -29,6 +29,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import xyz.fftech.moocow.effect.MoopoisonEffect;
@@ -79,19 +81,19 @@ public class MooCowMod implements ModInitializer {
 
     public static final Item REINDEER_SPAWN_EGG = registerItem(
         "reindeer_spawn_egg",
-        key -> new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(REINDEER))
+        key -> new SpawnEggItem(spawnEggProperties(key, REINDEER))
     );
     public static final Item ZOM_BEE_SPAWN_EGG = registerItem(
         "zom_bee_spawn_egg",
-        key -> new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(ZOM_BEE))
+        key -> new SpawnEggItem(spawnEggProperties(key, ZOM_BEE))
     );
     public static final Item MOO_COW_SPAWN_EGG = registerItem(
         "moo_cow_spawn_egg",
-        key -> new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(MOO_COW))
+        key -> new SpawnEggItem(spawnEggProperties(key, MOO_COW))
     );
     public static final Item MOO_COD_SPAWN_EGG = registerItem(
         "moo_cod_spawn_egg",
-        key -> new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(MOO_COD))
+        key -> new SpawnEggItem(spawnEggProperties(key, MOO_COD))
     );
     public static final Item RANDEER_MILK_BUCKET = registerItem(
         "randeer_milk_bucket",
@@ -193,6 +195,17 @@ public class MooCowMod implements ModInitializer {
         Identifier id = id(path);
         ResourceKey<MobEffect> key = ResourceKey.create(Registries.MOB_EFFECT, id);
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, key, effect);
+    }
+
+    /**
+     * Same as Item.Properties.spawnEgg(type) (renamed to spawns(type) in 26.4), written out so it
+     * only uses calls that exist in every supported version.
+     */
+    private static Item.Properties spawnEggProperties(ResourceKey<Item> key, EntityType<?> type) {
+        return new Item.Properties()
+            .setId(key)
+            .component(DataComponents.ENTITY_DATA, TypedEntityData.of(type, new CompoundTag()))
+            .requiredFeatures(type.requiredFeatures());
     }
 
     private static Item registerItem(String path, ItemFactory factory) {
