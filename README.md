@@ -1,3 +1,8 @@
+> [!WARNING]
+> # 🗄️ This project is archived
+> **This repository is archived and is no longer maintained by PyreHaven. There are no plans to revive it.**
+> You are welcome to fork it and continue working on it yourself, under the terms of its license.
+
 # Moo-Cow Mod
 
 A standalone Fabric client/server mod for Minecraft `26.2`.
